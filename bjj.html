@@ -1,4 +1,4 @@
-> D:
+
 <!doctype html>
 <html lang="ru">
 <head>
@@ -6,7 +6,108 @@
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>QuizBox — эвент-агентство</title>
   <link rel="stylesheet" href="styles.css"/>
+ <style>
+  :root{
+  --bg:#fbfbfd;
+  --main:#0f1724;
+  --accent:#ff6b6b;
+  --muted:#6b7280;
+  --card:#ffffff;
+  --glass: rgba(15,23,36,0.04);
+  --container:1100px;
+  font-family: Inter, Roboto, system-ui, Arial, sans-serif;
+  color-scheme: light;
+  color:var(--main);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background: linear-gradient(180deg,#ffffff 0%, #f7fafc 100%);
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.5;
+}
+
+.container{
+  max-width:var(--container);
+  margin:0 auto;
+  padding:0 20px;
+}
+
+/* wrapper */
+.wrapper{display:flex;flex-direction:column;min-height:100vh}
+
+/* header */
+.site-header{background:transparent;padding:18px 0;position:sticky;top:0;z-index:50}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:700;font-size:20px;color:var(--main);text-decoration:none}
+.nav-list{list-style:none;margin:0;padding:0;display:flex;gap:14px;align-items:center}
+.nav-list a{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:8px}
+.nav-list a:hover{background:var(--glass);color:var(--main)}
+
+/* hero */
+.hero{padding:60px 0}
+.hero-inner{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:center}
+.hero-text h1{font-size:34px;margin:0 0 12px}
+.lead{color:var(--muted);margin:0 0 18px}
+.hero-cta{display:flex;gap:12px}
+.card-illustration{
+  height:240px;border-radius:16px;background:linear-gradient(135deg,var(--accent),#ff9a9a);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:48px;
+  box-shadow:0 10px 30px rgba(15,23,36,0.08);
+}
+
+/* buttons */
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;text-decoration:none;border:0;font-weight:600}
+.btn-primary{background:var(--main);color:#fff}
+.btn-ghost{background:transparent;color:var(--main);border:1px solid rgba(15,23,36,0.06)}
+
+/* sections */
+section{padding:40px 0}
+h2{margin:0 0 8px;font-size:22px}
+.section-sub{color:var(--muted);margin:0 0 18px}
+
+/* services */
+.services-list{list-style:none;padding:0;display:flex;gap:16px}
+.service-card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,36,0.04);flex:1}
+.service-card h3{margin:0 0 8px}
+
+/* events */
+.events-grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.event{background:var(--card);padding:16px;border-radius:12px;border:1px solid rgba(15,23,36,0.03)}
+.event-meta{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:14px}
+.event-type{background:rgba(255,107,107,0.12);padding:4px 8px;border-radius:8px;color:var(--accent);font-weight:600;font-size:13px}
+.link-more{display:inline-block;margin-top:10px;color:var(--accent);text-decoration:none;font-weight:600}
+
+/* team */
+.team-list{list-style:none;padding:0;display:flex;gap:12px}
+.team-member{display:flex;gap:12px;align-items:center;background:var(--card);padding:12px;border-radius:10px;flex:1}
+.avatar{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,#ffd9d9,#ffbcbc);display:flex;align-items:center;justify-content:center;font-weight:700;color:#7f1d1d}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:360px 1fr;gap:20px}
+.contact-card{background:var(--card);padding:16px;border-radius:12px}
+.contact-form{background:var(--card);padding:16px;border-radius:12px;display:flex;flex-direction:column;gap:10px}
+.contact-form label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--main)}
+.contact-form input,.contact-form textarea{padding:10px;border-radius:8px;border:1px solid rgba(15,23,36,0.06);font-size:14px}
+
+/* footer */
+.site-footer{margin-top:auto;padding:22px 0;border-top:1px solid rgba(15,23,36,0.03)}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.social-list{list-style:none;padding:0;margin:0;display:flex;gap:12px}
+/* small screens */
+@media (max-width:900px){
+  .hero-inner{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .team-list{flex-direction:column}
+  .services-list{flex-direction:column}
+}
+</style>
 </head>
+
+
 <body>
   <div class="wrapper">
     <header class="site-header">
